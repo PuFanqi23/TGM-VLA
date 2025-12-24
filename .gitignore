@@ -235,9 +235,8 @@ runs/
 *.model
 *.weights
 
-           
-data/rlbench/       
-data/colosseum/    
+data/*/*           
+
 
 
 
