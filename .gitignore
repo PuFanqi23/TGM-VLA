@@ -220,16 +220,7 @@ runs/
 .ipynb_checkpoints/
 .vscode/
 
-# 数据集（大文件）
-*.csv
-*.h5
-*.hdf5
-*.npy
-*.npz
-*.pkl
-*.pickle
 
-# 模型文件
 *.pt
 *.pth
 *.model
