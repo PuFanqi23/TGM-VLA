@@ -235,9 +235,9 @@ runs/
 *.model
 *.weights
 
-data/rlbench/*
-data/colosseum/*           
+           
 replay_buffer/
 
-
+data/rlbench/
+data/colosseum/
 
