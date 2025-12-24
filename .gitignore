@@ -235,16 +235,9 @@ runs/
 *.model
 *.weights
 
+           
+data/rlbench/       
+data/colosseum/    
 
-data/**              
-!data/rlbench/       
-!data/colosseum/    
-
-data/rlbench/*
-data/colosseum/*
-!data/rlbench/README.md
-!data/colosseum/README.md
-
-data/*/*/
 
 
