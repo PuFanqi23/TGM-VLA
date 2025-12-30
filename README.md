@@ -95,24 +95,26 @@ pip install --no-build-isolation -e tgm_vla/libs/point-renderer
 
 - **Step 5:** Download pretrained weights and dataset.
 
-  - Please download pretrained weights for loading SAM2 Network using the following command.
+Please download pretrained weights for loading SAM2 Network using the following command.
 
-  ```
-  cd tgm_vla/network/sam2_train/checkpoints
-  bash download_ckpts.sh
-  ```
+```
+cd tgm_vla/network/sam2_train/checkpoints
+bash download_ckpts.sh
+```
 
-  - For experiments on RLBench, we use pre-generated dataset provided by [PerAct](https://github.com/peract/peract#download). Please follow the [rlbench.md](data/rlbench.md) to download the dataset and place them under `TGM-VLA/data/rlbench/xxx` where `xxx` is either `train`, `test`, or `val`.
-  - For experiments on Colosseum, we use pre-generated dataset provided by [Colosseum challenge](https://huggingface.co/datasets/colosseum/colosseum-challenge/tree/main). Please follow the [colosseum.md](data/colosseum.md) to download the dataset and place them under `TGM-VLA/data/colosseum/xxx` where `xxx` is either `train` or  `test`.
-  - Same as PerAct, our dataloader is also based on [YARR](https://github.com/stepjam/YARR). YARR creates a replay buffer on the fly which can increase the startup time. We provide an option to directly load the replay buffer from the disk. We recommend the pre-generated replay buffer as it reduces the startup time. We have optimized sampling strategy and released a 5x smaller  [replay buffer](https://huggingface.co/datasets/FanqiPu/TGM-VLA-Replay-Buffer/tree/main). After downloading, uncompress the replay buffer(s) (`tar -xf <task_name>.tar.xz`) and place it under `TGM_VLA/tgm_vla/replay_buffer/` as below.
-    ```
-    replay_buffer
-    ├── colosseum_train_aug
-    ├── colosseum_train_key
-    ├── rlbench_train_aug
-    └── rlbench_train_key
-    ```
-  - Note that is useful only if you want to train TGM-VLA from scratch and not needed if you want to evaluate the pre-trained model.
+- For experiments on RLBench, we use pre-generated dataset provided by [PerAct](https://github.com/peract/peract#download). Please follow the [rlbench.md](data/rlbench.md) to download the dataset and place them under `TGM-VLA/data/rlbench/xxx` where `xxx` is either `train`, `test`, or `val`.
+- For experiments on Colosseum, we use pre-generated dataset provided by [Colosseum challenge](https://huggingface.co/datasets/colosseum/colosseum-challenge/tree/main). Please follow the [colosseum.md](data/colosseum.md) to download the dataset and place them under `TGM-VLA/data/colosseum/xxx` where `xxx` is either `train` or  `test`.
+- Same as PerAct, our dataloader is also based on [YARR](https://github.com/stepjam/YARR). YARR creates a replay buffer on the fly which can increase the startup time. We provide an option to directly load the replay buffer from the disk. We recommend the pre-generated replay buffer as it reduces the startup time. We have optimized sampling strategy and released a 5x smaller  [replay buffer](https://huggingface.co/datasets/FanqiPu/TGM-VLA-Replay-Buffer/tree/main). After downloading, uncompress the replay buffer(s) (`tar -xf <task_name>.tar.xz`) and place it under `TGM_VLA/tgm_vla/replay_buffer/` as below.
+
+```
+replay_buffer
+├── colosseum_train_aug
+├── colosseum_train_key
+├── rlbench_train_aug
+└── rlbench_train_key
+```
+
+- Note that is useful only if you want to train TGM-VLA from scratch and not needed if you want to evaluate the pre-trained model.
 
 ## Training
 
