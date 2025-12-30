@@ -13,7 +13,7 @@ requirements = [
     "scipy",
     "einops",
     "pyrender",
-    "transformers",
+    "transformers==4.49.0",
     "omegaconf",
     "natsort",
     "cffi",

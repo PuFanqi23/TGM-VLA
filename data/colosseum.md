@@ -1,11 +1,15 @@
 # Colosseum Dataset
-## 🚀 Official Download
-For experiments in TGM-VLA, we use the official **Colosseum Challenge** dataset hosted on Hugging Face Datasets.
-> 🔗 [**Colosseum Dataset**](https://huggingface.co/datasets/colosseum/colosseum-challenge)
 
+## 🚀 Official Download
+
+For experiments in TGM-VLA, we use the official **Colosseum Challenge** dataset hosted on Hugging Face Datasets.
+
+> 🔗 [Colosseum Dataset](https://huggingface.co/datasets/colosseum/colosseum-challenge)
 
 ## 📁 Directory Placement
+
 After downloading, **you must place the data in the following exact structure**:
+
 ```
 colosseum
 ├── test
@@ -307,6 +311,3 @@ colosseum
     ├── turn_oven_on
     └── wipe_desk
 ```
-
-
-
