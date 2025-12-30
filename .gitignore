@@ -226,9 +226,11 @@ runs/
 *.model
 *.weights
 
-           
+
 replay_buffer/
 
 data/rlbench/
 data/colosseum/
+tgm_vla/libs/RLBench/tests/unit/assets/
+tgm_vla/test_all.sh
 

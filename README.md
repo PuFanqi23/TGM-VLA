@@ -1,6 +1,5 @@
 <p align="center">
     <h1 align="center">
-        <img src="https://sam2act.github.io/static/images/img_logo.png" width="25px"/>
         TGM-VLA: Task-Guided Mixup for 
         <br>
         Sample-Efficient and Robust Robotic Manipulation
@@ -15,23 +14,12 @@
   <sup>†</sup>Equal Advising
 </p>
 
-SAM2Act is a multi-view robotics transformer-based policy that enhances feature representation by integrating multi-resolution upsampling with visual embeddings from large-scale foundation model. Built on the RVT-2 multi-view transformer, SAM2Act achieves strong multitask success and generalization. Building on this foundation, we introduce SAM2Act+, which incorporates a memory-based architecture inspired by SAM2's approach. Using a memory bank, an encoder, and an attention mechanism, SAM2Act+ enables episodic recall to solve spatial memory-dependent manipulation tasks.
+TGM-VLA is a Vision-Language-Action framework that enhances robotic manipulation through three synergistic innovations: (1) a temporally-balanced sampling strategy that eliminates keyframe redundancy, reducing storage by 80% while accelerating training 5×; (2) an inverse-color point cloud projection branch that resolves perceptual ambiguity for dark objects, boosting success rates by over 20% on relevant tasks; and (3) a task-guided point cloud mixup method that enhances robustness to unseen distractors and multi-modal goals. Our unified approach achieves new state-of-the-art performance on RLBench and Colosseum benchmarks.
 
----
-
-This is the official repository of TGM-VLA. If you find our work useful, please consider citing our paper:
-
-```
-@misc{fang2025sam2act,
-      title={SAM2Act: Integrating Visual Foundation Model with A Memory Architecture for Robotic Manipulation}, 
-      author={Haoquan Fang and Markus Grotz and Wilbert Pumacay and Yi Ru Wang and Dieter Fox and Ranjay Krishna and Jiafei Duan},
-      year={2025},
-      eprint={2501.18564},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2501.18564}, 
-}
-```
+<p align="center">
+  <img src="./pictures/network.png" width="100%">
+</p>
+<!-- ![](./pictures/network.png) -->
 
 ## Table of Contents
 
@@ -45,32 +33,23 @@ This is the official repository of TGM-VLA. If you find our work useful, please 
 
 ### Install
 
-- Tested (Recommended) Versions: Python 3.10. We used CUDA 11.8.
-- **Step 1 (Optional):**
+- Tested (Recommended) Versions: Python 3.10. We used CUDA 12.1.
+- **Step 1:**
   We recommend using [conda](https://docs.conda.io/en/latest/miniconda.html) and creating a virtual environment.
 
 ```
-conda create --name tgm_vla python=3.10
+conda create -n tgm_vla python=3.10
 conda activate tgm_vla
 ```
 
-- **Step 2:** Install PyTorch. Make sure the PyTorch version is compatible with the CUDA version. One recommended version compatible with CUDA 11.8 and PyTorch3D can be installed with the following command. More instructions to install PyTorch can be found [here](https://pytorch.org/).
+- **Step 2:** Install PyTorch and PyTorch3D. Make sure the PyTorch version is compatible with the CUDA version. One recommended version compatible with CUDA 12.1 and PyTorch3D can be installed with the following command. For example, we utilize torch==2.1.0+cu121 and torchvison==0.16.0+cu121.
 
 ```
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install torch==2.1.0 torchvision==0.16.0 --index-url https://download.pytorch.org/whl/cu121
+pip install pytorch3d -f https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt210/download.html
 ```
 
-- **Step 3:** Install PyTorch3D.
-
-The original RVT repository recommends that you can skip this step if you just want to use RVT-2 backbone and its custom Point-Renderer for rendering. If you want to try out RVT backbone or different renderer, PyTorch3D is required. However, we still recommend installing this as there are some nested dependencies that requires PyTorch3D package.
-
-One recommended version that is compatible with the rest of the library can be installed as follows. Note that this might take some time. For more instructions visit [here](https://github.com/facebookresearch/pytorch3d/blob/main/INSTALL.md).
-
-```
-FORCE_CUDA=1 pip install 'git+https://github.com/facebookresearch/pytorch3d.git@stable'
-```
-
-- **Step 4:** Install CoppeliaSim. PyRep requires version **4.1** of CoppeliaSim. Download and unzip CoppeliaSim:
+- **Step 3:** Install CoppeliaSim. PyRep requires version **4.1** of CoppeliaSim. Download and unzip CoppeliaSim:
 - [Ubuntu 16.04](https://downloads.coppeliarobotics.com/V4_1_0/CoppeliaSim_Player_V4_1_0_Ubuntu16_04.tar.xz)
 - [Ubuntu 18.04](https://downloads.coppeliarobotics.com/V4_1_0/CoppeliaSim_Player_V4_1_0_Ubuntu18_04.tar.xz)
 - [Ubuntu 20.04](https://downloads.coppeliarobotics.com/V4_1_0/CoppeliaSim_Player_V4_1_0_Ubuntu20_04.tar.xz)
@@ -86,9 +65,9 @@ export DISPLAY=:1.0
 
 Remember to source your .bashrc (`source ~/.bashrc`) or  .zshrc (`source ~/.zshrc`) after this.
 
-Note that when you are using a headless device, it seems that the last line is unnecessary, and sometimes even cause problems.
+(**NOTE**: when you are using a headless device, it seems that the last line is unnecessary, and sometimes even cause problems.)
 
-- **Step 5:** Clone this repository and install tgm_vla and other submodules.
+- **Step 4:** Clone this repository and install tgm_vla and other submodules.
 
 To locally install the repository, you can either `pip install -e '.[xformers]'` to install the library with [xformers](https://github.com/facebookresearch/xformers) or `pip install -e .` to install without it. We recommend using the former as improves speed. However, sometimes the installation might fail due to the xformers dependency. In that case, you can install the library without xformers. The performance difference between the two is minimal but speed could be slower without xformers.
 
@@ -102,35 +81,38 @@ Note that for bug-free implementation, we still suggest installing without `xfor
 pip install -e .
 ```
 
-Install, required libraries for PyRep, RLBench, YARR, PerAct Colab, and Point Renderer.
+Install, required libraries for PyRep, RLBench, Colosseum, YARR, PerAct Colab, and Point Renderer.
 
 ```
-pip install -e tgm_vla/libs/PyRep 
-pip install -e tgm_vla/libs/RLBench 
+pip install -e tgm_vla/libs/RLBench
+pip install -e tgm_vla/libs/robot-colosseum 
 pip install -e tgm_vla/libs/YARR 
 pip install -e tgm_vla/libs/peract_colab
-pip install -e tgm_vla/libs/point-renderer
-```
-
-You may also want to upgrade some packages if there is any error:
+pip install --no-build-isolation -e tgm_vla/libs/PyRep
+pip install --no-build-isolation -e tgm_vla/libs/point-renderer 
 
 ```
-pip install --upgrade hydra-core
-```
 
-- **Step 6:** Download SAM2 weights and dataset.
+- **Step 5:** Download pretrained weights and dataset.
 
-  - Before starting, download SAM2 pretrained weights for loading Network using the following command.
+  - Please download pretrained weights for loading SAM2 Network using the following command.
 
   ```
-  cd tgm_vla/mvt/sam2_train/checkpoints
-  download_ckpts.sh
+  cd tgm_vla/network/sam2_train/checkpoints
+  bash download_ckpts.sh
   ```
 
-  - For experiments on RLBench, we use [pre-generated dataset](https://drive.google.com/drive/folders/0B2LlLwoO3nfZfkFqMEhXWkxBdjJNNndGYl9uUDQwS1pfNkNHSzFDNGwzd1NnTmlpZXR1bVE?resourcekey=0-jRw5RaXEYRLe2W6aNrNFEQ) provided by [PerAct](https://github.com/peract/peract#download). If downloading from Google Drive encounters any limits, we also provide a mirror of the same dataset in [Hugging Face](https://huggingface.co/datasets/hqfang/RLBench-18-Tasks). Please download and place them under `SAM2Act/tgm_vla/data/xxx` where `xxx` is either `train`, `test`, or `val`.
-  - Additionally, building upon PerAct's dataloader, we create a new dataloader that can sample observation sequences of a given size, and it also supports the same functionality as PerAct's. Same as PerAct, our dataloader is also based on [YARR](https://github.com/stepjam/YARR). YARR creates a replay buffer on the fly which can increase the startup time. We provide an option to directly load the replay buffer from the disk. We recommend using the pre-generated replay buffer (98 GB) as it reduces the startup time. You can download replay buffer for [indidual tasks](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/replay_temporal/replay_train). After downloading, uncompress the replay buffer(s) (for example using the command `tar -xf <task_name>.tar.xz`) and place it under `SAM2Act/sam2act/replay_temporal/replay_xxx` where `xxx` is `train` (for now we only provide replay buffer for trianing split). Note that is useful only if you want to train SAM2Act from scratch and not needed if you want to evaluate the pre-trained model.
-  - If you prefer using dataloader same as PerAct's, you can refer to the step 6 of this [instruction](https://github.com/NVlabs/RVT?tab=readme-ov-file#getting-started). You also need to change `get_dataset_temporal` to `get_dataset` in `train.py`. Again, note that this is not necessary because our dataloader preserves all functionality of PerAct's.
-  - For experiments on MemoryBench, we also provide a [pre-generated dataset](https://huggingface.co/datasets/hqfang/MemoryBench). Please download and place them under `SAM2Act/sam2act/data_memory/xxx` where `xxx` is either `train` or `test`.
+  - For experiments on RLBench, we use pre-generated dataset provided by [PerAct](https://github.com/peract/peract#download). Please follow the [rlbench.md](data/rlbench.md) to download the dataset and place them under `TGM-VLA/data/rlbench/xxx` where `xxx` is either `train`, `test`, or `val`.
+  - For experiments on Colosseum, we use pre-generated dataset provided by [Colosseum challenge](https://huggingface.co/datasets/colosseum/colosseum-challenge/tree/main). Please follow the [colosseum.md](data/colosseum.md) to download the dataset and place them under `TGM-VLA/data/colosseum/xxx` where `xxx` is either `train` or  `test`.
+  - Same as PerAct, our dataloader is also based on [YARR](https://github.com/stepjam/YARR). YARR creates a replay buffer on the fly which can increase the startup time. We provide an option to directly load the replay buffer from the disk. We recommend the pre-generated replay buffer as it reduces the startup time. We have optimized sampling strategy and released a 5x smaller  [replay buffer](https://huggingface.co/datasets/FanqiPu/TGM-VLA-Replay-Buffer/tree/main). After downloading, uncompress the replay buffer(s) (`tar -xf <task_name>.tar.xz`) and place it under `TGM_VLA/tgm_vla/replay_buffer/` as below.
+    ```
+    replay_buffer
+    ├── colosseum_train_aug
+    ├── colosseum_train_key
+    ├── rlbench_train_aug
+    └── rlbench_train_key
+    ```
+  - Note that is useful only if you want to train TGM-VLA from scratch and not needed if you want to evaluate the pre-trained model.
 
 ## Training
 
@@ -142,69 +124,68 @@ To train TGM-VLA on all RLBench tasks, use the following command:
 bash train_rlbench.sh
 ```
 
-In this example, we use 2 A6000 GPUs on 1 node. Change the `nproc_per_node` and `nnodes` flags depending on available compute. Note that `bs` in config denotes batch size per GPU, and `lr` will be adjusted by total batch size by default following previous works. Be careful when using different number of GPUs.
+In this example, we use 2 A6000 GPUs on 1 node. Change the `nproc_per_node` and `nnodes` flags depending on available compute. Note that `bs` in configs denotes batch size per GPU, and `lr` will be adjusted by total batch size by default following previous works. Be careful when using different number of GPUs.
 
-### More details about `train.py`
+### Training TGM-VLA on Colosseum
+
+To train TGM-VLA on all Colosseum tasks, use the following command:
+
+```
+bash train_colosseum.sh
+```
+
+### More details about `train_rlbench/colosseum.sh`
 
 - wandb in offline mode is used by default, if you want to attach your wandb api key, please change the first line of training command and use the following command:
 
 ```
 WANDB_API_KEY="<your_wandb_api_key>" \
-torchrun --nproc_per_node="8" --nnodes="1" \
-  train.py \
-  --exp_cfg_path configs/sam2act.yaml \
-  --mvt_cfg_path mvt/configs/sam2act.yaml
+torchrun --nproc_per_node="2" --nnodes="1" \
+  tools/train_rlbench.py \
+  --exp_cfg_path configs/exp_cfg.yaml \
+  --mvt_cfg_path configs/mvt_cfg.yaml
 ```
 
-- if you want to turn wandb off, you can either change `wandb` in `configs/sam2act.yaml` and `configs/sam2act_plus.yaml` to `False`, or override it as:
+- if you want to turn wandb off, you can either change `wandb` in `configs/exp_cfg.yaml` to `False`, or config it as:
 
 ```
-  torchrun --nproc_per_node="8" --nnodes="1" \
-    train.py \
-    --exp_cfg_opts "wandb False" \
-    --exp_cfg_path configs/sam2act.yaml \
-    --mvt_cfg_path mvt/configs/sam2act.yaml
+WANDB_MODE="offline" \
+torchrun --nproc_per_node="2" --nnodes="1" \
+  tools/train_rlbench.py \
+  --exp_cfg_path configs/exp_cfg.yaml \
+  --mvt_cfg_path configs/mvt_cfg.yaml
 ```
 
-- default parameters for an `experiment` are defined [here](https://github.com/sam2act/SAM2Act/blob/master/sam2act/config.py).
-- default parameters for `rvt` are defined [here](https://github.com/sam2act/SAM2Act/blob/master/sam2act/mvt/config.py).
 - the parameters in for `experiment` and `rvt` can be overwritten by two ways:
+
   - specifying the path of a yaml file
   - manually overwriting using a `opts` string of format `<param1> <val1> <param2> <val2> ..`
-- Manual overwriting has higher precedence over the yaml file.
-
-```
-WANDB_MODE="offline" \
-torchrun --nproc_per_node="8" --nnodes="1" \
-  train.py \
-  --exp_cfg_opts <> \
-  --mvt_cfg_opts <> \
-  --exp_cfg_path <> \
-  --mvt_cfg_path <>
-```
-
-The following command overwrites the parameters for the `experiment` with the `configs/sam2act.yaml` file. It also overwrites the `bs` parameters through the command line.
-
-```
-WANDB_MODE="offline" \
-torchrun --nproc_per_node="8" --nnodes="1" \
-  train.py \
-  --exp_cfg_opts "bs 4" \
-  --exp_cfg_path configs/sam2act.yaml \
-  --mvt_cfg_path mvt/configs/sam2act.yaml
-```
 
 ## Evaluation
 
 ### Evaluate TGM-VLA on RLBench
 
-Download the [pretrained SAM2Act model](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/sam2act_rlbench). Place the model (`model_89.pth` trained for 90 epochs or 56.25K steps with batch size 256 using 32 A100 GPUs) and the config files under the folder `SAM2Act/sam2act/runs/sam2act_rlbench/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `SAM2Act/sam2act`):
+Download the [pretrained TGM-VLA model](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/sam2act_rlbench). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
 
 ```
 bash test_rlbench.sh
 ```
 
-Note that the training process involves significant randomness, primarily due to how data is sampled in each batch (retraining may get different results as well). Additionally, randomness is introduced during evaluation by the sampling-based motion planner used in RLBench. As a result, the evaluation results of the pretrained SAM2Act may not be perfectly aligned with those reported in the paper, but they remain nearly identical. We evaluated the newly trained model four times, obtaining an average success rate of 86.8 ± 1.1.
+Note that the training process involves significant randomness, primarily due to how data is sampled in each batch (retraining may get different results as well). Additionally, randomness is introduced during evaluation by the sampling-based motion planner used in RLBench. As a result, the evaluation results of the pretrained TGM-VLA may not be perfectly aligned with those reported in the paper, but they remain nearly identical.
+
+### Evaluate TGM-VLA on Colosseum
+
+Download the [pretrained TGM-VLA model](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/sam2act_rlbench). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
+
+```
+bash test_colosseum.sh <VARIATION_NUM>
+```
+
+`<VARIATION_NUM>`: Integer from 0 to 14, corresponding to different environment variations in Colosseum. For example, if you want to evaluate variation 0, run the command:
+
+```
+bash test_colosseum.sh 0
+```
 
 ## Common Questions
 
@@ -247,5 +228,8 @@ We sincerely thank the authors of the following repositories for sharing their c
 - [PerAct Colab](https://github.com/peract/peract_colab/tree/master)
 - [PyRep](https://github.com/stepjam/PyRep)
 - [RLBench](https://github.com/stepjam/RLBench/tree/master)
+- [Colosseum](https://robot-colosseum.github.io/)
 - [YARR](https://github.com/stepjam/YARR)
 - [RVT](https://github.com/NVlabs/RVT)
+- [SAM2ACT](https://github.com/sam2act/sam2act)
+- [BridgeVLA](https://github.com/BridgeVLA/BridgeVLA)

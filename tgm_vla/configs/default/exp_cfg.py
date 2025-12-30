@@ -24,6 +24,9 @@ _C.exp_name = 'test'
 _C.demo = 100
 _C.wandb = False
 
+_C.intra_mixup_rate = 0.4
+_C.cross_mixup_rate = 0.5
+
 # arguments present in both peract and rvt
 # some of them donot support every possible combination in peract
 _C.peract = CN()

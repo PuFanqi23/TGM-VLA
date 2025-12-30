@@ -20,7 +20,7 @@ from tgm_vla.network.augmentation import apply_se3_aug_con, aug_utils
 from tgm_vla.utils.dataset import _clip_encode_text
 from tgm_vla.utils.lr_sched_utils import GradualWarmupScheduler
 from tgm_vla.utils.agent_utils import manage_eval_log, manage_loss_log, place_pc_in_cube, generate_hm_from_pt
-from tgm_vla.network.visualizer import pcd_visualize
+# from tgm_vla.network.visualizer import pcd_visualize
 
 
 import torch.nn.functional as F
@@ -46,6 +46,8 @@ class TGMVLA_Agent:
         transform_augmentation: bool = True,
         transform_augmentation_xyz: list = [0.1, 0.1, 0.1],
         transform_augmentation_rpy: list = [0.0, 0.0, 20.0],
+        intra_mixup_rate: float = 0.4,
+        cross_mixup_rate: float = 0.5,
         place_with_mean: bool = True,
         transform_augmentation_rot_resolution: int = 5,
         optimizer_type: str = "lamb",
@@ -77,6 +79,8 @@ class TGMVLA_Agent:
         self._transform_augmentation_rot_resolution = (
             transform_augmentation_rot_resolution
         )
+        self.inra_mixup_rate = intra_mixup_rate
+        self.cross_mixup_rate = cross_mixup_rate
 
         # Optimization setup
         self._optimizer_type = optimizer_type
@@ -284,8 +288,8 @@ class TGMVLA_Agent:
         # Modify collision flags based on task type
         action_ignore_collisions = self.modified_collision(action_ignore_collisions, tasks)
 
-        intra_mixup_flag = [True if random.random() < 0.4 else False for _ in range(len(tasks)) ]
-        cross_mixup_flag = [True if random.random() < 0.5 else False for _ in range(len(tasks)) ]
+        intra_mixup_flag = [True if random.random() < self.inra_mixup_rate else False for _ in range(len(tasks)) ]
+        cross_mixup_flag = [True if random.random() < self.cross_mixup_rate else False for _ in range(len(tasks)) ]
 
         # Data augmentation block
         with torch.no_grad():

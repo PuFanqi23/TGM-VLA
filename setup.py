@@ -9,7 +9,7 @@ Author: Fanqi Pu
 from setuptools import setup, find_packages
 
 requirements = [
-    "numpy",
+    "numpy==1.26.4",
     "scipy",
     "einops",
     "pyrender",
@@ -18,19 +18,21 @@ requirements = [
     "natsort",
     "cffi",
     "pandas",
-    "tensorflow",
+    # "tensorflow",
     "pyquaternion",
     "matplotlib",
-    "bitsandbytes",
+    "bitsandbytes==0.38.1",
     "triton",
     "transforms3d",
-    "clip",
+    "clip @ git+https://github.com/openai/CLIP.git",
     "wandb",
     "iopath",
+    "opencv-python-headless==4.11.0.86",
     "hydra-core==1.3.2",
     "pip",
     "yacs",
-    "ftfy"
+    "ftfy",
+    "open3d"
 ]
 
 __version__ = "0.0.1"
@@ -45,7 +47,7 @@ setup(
     keywords="robotics,computer vision",
     classifiers=[
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.10",
         "Natural Language :: English",
         "Topic :: Scientific/Engineering",
     ],
@@ -53,7 +55,7 @@ setup(
     install_requires=requirements,
     extras_require={
         "xformers": [
-            "xformers",
+            "xformers==0.0.22.post7",
         ]
     },
 )

@@ -6,7 +6,7 @@ python tools/test_rlbench.py \
     --episode-length 25 \
     --log-name test/1 \
     --device 0 \
-    --model-name model_11.pth \
+    --model-name model_last.pth \
     --headless \
     # --save-video
 # put_groceries_in_cupboard stack_blocks stack_cups \

@@ -35,5 +35,5 @@ def setup_multinode():
 
 
 def cleanup():
-    # dist.barrier()
+    dist.barrier()
     dist.destroy_process_group()

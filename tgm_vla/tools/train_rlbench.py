@@ -42,6 +42,7 @@ from tgm_vla.utils.model_utils import logger, get_model_size
 
 torch.backends.cudnn.benchmark = True 
 
+DATA_FOLDER = "../data/rlbench"  # path to rlbench data
 
 # new train takes the dataset as input
 def train(agent, dataset, key_dataset, training_iterations, log_iter, rank=0, node_rank=0, ifwandb=False):

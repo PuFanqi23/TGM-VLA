@@ -2,7 +2,7 @@ DEMO_PATH_ROOT="/media/user/萤捷YINGJIE/colosseum_raw/test"
 export test_episodes=25
 export variation=$1  
 export trial=0  
-export epoch=6  
+export epoch=16  
 export model_folder="runs/tgmvla_test"  # PATH_TO_MODEL_FOLDER
 export test_root_dir=model_folder
 
@@ -53,10 +53,10 @@ for root_task in \
         --eval-episodes $test_episodes \
         --episode-length 25 \
         --log-name $test_dir \
-        --device 0 \
+        --device 1 \
         --model-name model_$epoch.pth \
         --headless 2>&1 | tee /dev/tty )
-    #    --save-video
+        # --save-video 
     
     success_rate=$(echo "$output" | grep -oP "Average success rate:\s*\K[0-9.]+" | head -1)
 

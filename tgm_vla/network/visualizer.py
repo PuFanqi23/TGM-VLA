@@ -16,7 +16,7 @@ def pcd_visualize(points, features, points2=None, features2=None, highlight=None
 
     # o3d.visualization.draw_geometries([pcd])
     vis1 = o3d.visualization.Visualizer()
-    vis1.create_window(window_name="原始点云", width=800, height=600)
+    vis1.create_window(window_name="raw pointcloud", width=800, height=600)
     vis1.add_geometry(pcd1)
 
     if highlight is not None:
@@ -26,7 +26,7 @@ def pcd_visualize(points, features, points2=None, features2=None, highlight=None
         vis1.add_geometry(highlight_sphere)
     if points2 is not None:
         vis2 = o3d.visualization.Visualizer()
-        vis2.create_window(window_name="变化点云", width=800, height=600)
+        vis2.create_window(window_name="changed pointcloud", width=800, height=600)
         vis2.add_geometry(pcd2)
 
     while True:

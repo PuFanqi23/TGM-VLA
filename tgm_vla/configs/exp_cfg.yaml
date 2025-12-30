@@ -6,9 +6,11 @@ agent: our
 demo: 100
 bs: 24
 num_workers: 8
-epochs: 12 #60
+epochs: 16 #60
 train_iter: 120000
 save_interval: 2
+intra_mixup_rate: 0.4
+cross_mixup_rate: 0.5
 sample_distribution_mode: task_uniform
 peract:
   lr: 1.25e-5
