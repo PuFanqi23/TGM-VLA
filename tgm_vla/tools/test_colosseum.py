@@ -63,7 +63,7 @@ def _load_custom_agent(args, device) -> torch.nn.Module:
     if args.exp_cfg_path != None:
         exp_cfg.merge_from_file(args.exp_cfg_path)
     else:
-        exp_cfg.merge_from_file(os.path.join("configs", "exp_cfg.yaml"))
+        exp_cfg.merge_from_file(os.path.join("configs", "exp_colosseum_cfg.yaml"))
 
     # NOTE: to not use place_with_mean in evaluation
     # needed for rvt-1 but not rvt-2

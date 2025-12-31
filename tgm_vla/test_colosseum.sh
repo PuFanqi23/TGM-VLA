@@ -2,7 +2,7 @@ DEMO_PATH_ROOT="/media/user/萤捷YINGJIE/colosseum_raw/test"
 export test_episodes=25
 export variation=$1  
 export trial=0  
-export epoch=16  
+export epoch=12  
 export model_folder="runs/tgmvla_test"  # PATH_TO_MODEL_FOLDER
 export test_root_dir=model_folder
 

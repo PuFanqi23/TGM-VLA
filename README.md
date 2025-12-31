@@ -90,7 +90,6 @@ pip install -e tgm_vla/libs/YARR
 pip install -e tgm_vla/libs/peract_colab
 pip install --no-build-isolation -e tgm_vla/libs/PyRep
 pip install --no-build-isolation -e tgm_vla/libs/point-renderer 
-
 ```
 
 - **Step 5:** Download pretrained weights and dataset.
@@ -144,7 +143,7 @@ bash train_colosseum.sh
 WANDB_API_KEY="<your_wandb_api_key>" \
 torchrun --nproc_per_node="2" --nnodes="1" \
   tools/train_rlbench.py \
-  --exp_cfg_path configs/exp_cfg.yaml \
+  --exp_cfg_path configs/exp_rlbench_cfg.yaml \
   --mvt_cfg_path configs/mvt_cfg.yaml
 ```
 
@@ -154,7 +153,7 @@ torchrun --nproc_per_node="2" --nnodes="1" \
 WANDB_MODE="offline" \
 torchrun --nproc_per_node="2" --nnodes="1" \
   tools/train_rlbench.py \
-  --exp_cfg_path configs/exp_cfg.yaml \
+  --exp_cfg_path configs/exp_rlbench_cfg.yaml \
   --mvt_cfg_path configs/mvt_cfg.yaml
 ```
 
