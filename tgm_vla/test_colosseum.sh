@@ -1,9 +1,10 @@
-DEMO_PATH_ROOT="/media/user/萤捷YINGJIE/colosseum_raw/test"
+# DEMO_PATH_ROOT="/media/user/萤捷YINGJIE/colosseum_raw/test"
+DEMO_PATH_ROOT="../data/colosseum/test"  # PATH_TO_COLOSSEUM_DATASET
 export test_episodes=25
 export variation=$1  
 export trial=0  
-export epoch=12  
-export model_folder="runs/tgmvla_test"  # PATH_TO_MODEL_FOLDER
+export epoch=last  
+export model_folder="runs/tgmvla_test"  
 export test_root_dir=model_folder
 
 total_success_rate=0

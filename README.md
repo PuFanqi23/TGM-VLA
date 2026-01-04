@@ -166,7 +166,7 @@ torchrun --nproc_per_node="2" --nnodes="1" \
 
 ### Evaluate TGM-VLA on RLBench
 
-Download the [pretrained TGM-VLA model](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/sam2act_rlbench). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
+Download the [pretrained TGM-VLA model](hhttps://huggingface.co/FanqiPu/TGM-VLA/tree/main). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
 
 ```
 bash test_rlbench.sh
@@ -176,7 +176,7 @@ Note that the training process involves significant randomness, primarily due to
 
 ### Evaluate TGM-VLA on Colosseum
 
-Download the [pretrained TGM-VLA model](https://huggingface.co/datasets/hqfang/SAM2Act/tree/main/sam2act_rlbench). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
+Download the [pretrained TGM-VLA model](https://huggingface.co/FanqiPu/TGM-VLA/tree/main). Place the model (`model_last.pth` trained for 12 epochs with batch size 24 using 2 A6000 GPUs) and the config files under the folder `TGM_VLA/tgm_vla/runs/tgmvla_test/`. The model checkpoint excludes optimizer state to save disk space. Run evaluation using (from folder `TGM_VLA/tgm_vla`):
 
 ```
 bash test_colosseum.sh <VARIATION_NUM>
