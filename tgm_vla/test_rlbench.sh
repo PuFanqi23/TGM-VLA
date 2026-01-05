@@ -4,7 +4,7 @@ python tools/test_rlbench.py \
     --tasks all \
     --eval-episodes 25 \
     --episode-length 25 \
-    --log-name test/1 \
+    --log-name rlbench_test/0 \
     --device 0 \
     --model-name model_last.pth \
     --headless \
