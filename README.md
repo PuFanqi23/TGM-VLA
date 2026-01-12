@@ -46,6 +46,7 @@ conda activate tgm_vla
 
 ```
 pip install torch==2.1.0 torchvision==0.16.0 --index-url https://download.pytorch.org/whl/cu121
+pip install fvcore iopath -i https://pypi.org/simple
 pip install pytorch3d -f https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt210/download.html
 ```
 
