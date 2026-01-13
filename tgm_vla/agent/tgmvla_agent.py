@@ -394,13 +394,15 @@ class TGMVLA_Agent:
             # Mixup
             for i, pc_ in enumerate(pc):
                 if cross_mixup_flag[i]:
-                    while True:
+                    cnt = 0
+                    while cnt < 5:
+                        cnt += 1
                         random_index = random.randint(0, len(tasks)-1)
                         if tasks[i] != tasks[random_index]: #and not cross_mixup_flag[random_index]:
                             break
-
-                    pc[i] = torch.cat([pc[i], pc[random_index]], dim=0)
-                    img_feat[i] = torch.cat([img_feat[i], img_feat[random_index]], dim=0)
+                    if cnt < 5:
+                        pc[i] = torch.cat([pc[i], pc[random_index]], dim=0)
+                        img_feat[i] = torch.cat([img_feat[i], img_feat[random_index]], dim=0)
 
                     # pcd_visualize(pc[i], img_feat[i])
 
