@@ -14,6 +14,14 @@
   <sup>†</sup>Equal Advising
 </p>
 
+<p align="center">
+  <strong>Download:</strong> 
+  <a href="https://huggingface.co/datasets/FanqiPu/TGM-VLA-Replay-Buffer/tree/main">📊 Replay Buffer</a> |
+  <a href="https://huggingface.co/FanqiPu/TGM-VLA/tree/main">📦 Checkpoints</a> |
+  <a href="URL_TO_VIDEOS">🎥 Videos</a>
+</p>
+
+
 TGM-VLA is a Vision-Language-Action framework that enhances robotic manipulation through three synergistic innovations: (1) a temporally-balanced sampling strategy that eliminates keyframe redundancy, reducing storage by 80% while accelerating training 5×; (2) an inverse-color point cloud projection branch that resolves perceptual ambiguity for dark objects, boosting success rates by over 20% on relevant tasks; and (3) a task-guided point cloud mixup method that enhances robustness to unseen distractors and multi-modal goals. Our unified approach achieves new state-of-the-art performance on RLBench and Colosseum benchmarks.
 
 <p align="center">
