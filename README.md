@@ -18,7 +18,7 @@
   <strong>Download:</strong> 
   <a href="https://huggingface.co/datasets/FanqiPu/TGM-VLA-Replay-Buffer/tree/main">📊 Replay Buffer</a> |
   <a href="https://huggingface.co/FanqiPu/TGM-VLA/tree/main">📦 Checkpoints</a> |
-  <a href="URL_TO_VIDEOS">🎥 Videos</a>
+  <a href="https://huggingface.co/FanqiPu/TGM-VLA/tree/main/videos">🎥 Videos</a>
 </p>
 
 
