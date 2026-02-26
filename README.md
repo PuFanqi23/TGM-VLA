@@ -2,17 +2,17 @@
     <h1 align="center">
         TGM-VLA: Task-Guided Mixup for 
         <br>
-        Sample-Efficient and Robust Robotic Manipulation
+        Sampling-Efficient and Robust Robotic Manipulation
     </h1>
 </p>
 
-<p align="center">
+<!-- <p align="center">
   Fanqi Pu, 
   Lei Jiang<sup>†</sup>, 
   Wenming Yang<sup>†</sup>
   <br>
   <sup>†</sup>Equal Advising
-</p>
+</p> -->
 
 <p align="center">
   <strong>Download:</strong> 
