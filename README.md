@@ -78,6 +78,36 @@ Remember to source your .bashrc (`source ~/.bashrc`) or  .zshrc (`source ~/.zshr
 
 - **Step 4:** Clone this repository and install tgm_vla and other submodules.
 
+```bash
+git clone https://github.com/PuFanqi23/TGM-VLA.git
+cd TGM-VLA
+```
+
+**Important:** The repository uses Git LFS for scene files (`.ttt`, `.ttm`). A regular `git clone` only downloads small pointer files (~130 bytes) instead of the actual binary scenes. To fix this, install Git LFS and pull the real files:
+
+```bash
+# Install Git LFS locally (no root required)
+wget --no-check-certificate https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-linux-amd64-v3.5.1.tar.gz
+tar -xf git-lfs-linux-amd64-v3.5.1.tar.gz
+cd git-lfs-3.5.1/
+PREFIX=$HOME ./install.sh
+
+cd ..
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+git lfs install
+git lfs pull
+```
+
+After pulling, verify the files are real binaries by running:
+
+```bash
+ls -lh tgm_vla/libs/PyRep/robot_ttms/arms/*.ttm
+```
+
+Then, install the library and submodules.
+
 To locally install the repository, you can either `pip install -e '.[xformers]'` to install the library with [xformers](https://github.com/facebookresearch/xformers) or `pip install -e .` to install without it. We recommend using the former as improves speed. However, sometimes the installation might fail due to the xformers dependency. In that case, you can install the library without xformers. The performance difference between the two is minimal but speed could be slower without xformers.
 
 ```
